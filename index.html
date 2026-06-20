@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo アプリ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📝 Todo</h1>
+      <p class="subtitle" id="taskCount"></p>
+    </header>
+
+    <section class="add-section">
+      <div class="input-row">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="タスクを入力..."
+          maxlength="100"
+          autocomplete="off"
+        />
+        <button id="addBtn" aria-label="タスクを追加">追加</button>
+      </div>
+    </section>
+
+    <section class="filter-section">
+      <button class="filter-btn active" data-filter="all">すべて</button>
+      <button class="filter-btn" data-filter="未着手">未着手</button>
+      <button class="filter-btn" data-filter="着手中">着手中</button>
+      <button class="filter-btn" data-filter="完了">完了</button>
+    </section>
+
+    <ul id="taskList" class="task-list"></ul>
+
+    <p class="empty-msg" id="emptyMsg">タスクがありません</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary: #4f7cff;
+  --primary-hover: #3a64e0;
+  --danger: #ff5c5c;
+  --danger-hover: #e04444;
+  --bg: #f5f6fa;
+  --card-bg: #ffffff;
+  --text: #1a1d2e;
+  --text-muted: #8a8fa8;
+  --border: #e3e6f0;
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  --status-미착수-bg: #eef2ff;
+  --status-미착수-color: #4f7cff;
+  --status-착수중-bg: #fff7e6;
+  --status-착수중-color: #f59e0b;
+  --status-완료-bg: #e6faf0;
+  --status-완료-color: #22c55e;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI",
+    "Meiryo", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 24px 16px 80px;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+/* Add section */
+.add-section {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.input-row input {
+  flex: 1;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.input-row input:focus {
+  border-color: var(--primary);
+  background: #fff;
+}
+
+.input-row input::placeholder {
+  color: var(--text-muted);
+}
+
+#addBtn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+#addBtn:hover {
+  background: var(--primary-hover);
+}
+
+#addBtn:active {
+  transform: scale(0.97);
+}
+
+/* Filter */
+.filter-section {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 7px 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.filter-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* Task list */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-item {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.task-item.done .task-name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.task-name {
+  flex: 1;
+  font-size: 0.97rem;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+/* Status badge (clickable) */
+.status-badge {
+  border: none;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.status-badge:hover { opacity: 0.8; }
+.status-badge:active { transform: scale(0.95); }
+
+.status-未着手 { background: var(--status-미착수-bg); color: var(--status-미착수-color); }
+.status-着手中 { background: var(--status-착수중-bg); color: var(--status-착수중-color); }
+.status-完了   { background: var(--status-완료-bg);  color: var(--status-완료-color);  }
+
+/* Delete button */
+.delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  padding: 4px;
+  border-radius: 6px;
+  line-height: 1;
+  transition: color 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+
+.delete-btn:hover {
+  color: var(--danger);
+  background: #fff0f0;
+}
+
+/* Empty message */
+.empty-msg {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 40px;
+  font-size: 0.9rem;
+  display: none;
+}
+
+.empty-msg.visible {
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  h1 { font-size: 1.6rem; }
+  #addBtn { padding: 12px 14px; }
+  .task-item { padding: 12px 12px; gap: 8px; }
+}
